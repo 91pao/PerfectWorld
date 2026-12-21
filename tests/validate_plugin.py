@@ -154,9 +154,15 @@ else:
                         fail(f"{label}: primary skill must not also be supporting")
 
 core_rules = (ROOT / "references" / "ue-core-rules.md").read_text(encoding="utf-8")
-for stage in range(7):
-    if f"S{stage}" not in core_rules:
-        fail(f"core rules do not mention S{stage}")
+if "## Required boundaries" not in core_rules:
+    fail("core rules must state the required user and verification boundaries")
+if "Load by risk, not by stage" not in core_rules:
+    fail("core rules must route references by task risk")
+setup_skill = (ROOT / "skills" / "ue-setup" / "SKILL.md").read_text(encoding="utf-8")
+if re.search(r"max_concurrent_threads_per_session|max_threads", setup_skill):
+    fail("ue-setup must not configure the Codex agent ceiling")
+if not isinstance(evals, list) or len(evals) < 10:
+    fail("routing evals must cover ordinary and risk-specific tasks")
 
 if ERRORS:
     print("\n".join(f"ERROR: {error}" for error in ERRORS))
@@ -164,6 +170,6 @@ if ERRORS:
 
 print(
     f"OK: plugin manifests, {len(skill_names)} skills, "
-    f"{eval_count} routing eval schemas, and S0-S6 references "
-    "(behavioral cases were not executed)"
+    f"{eval_count} routing eval schemas and risk-based reference loading "
+    "(prompt-level cases are manual)"
 )

@@ -1,43 +1,12 @@
 ---
 name: ue-blueprint
-description: Use as a supporting workflow when an Unreal Engine task actually involves Blueprint assets, editor configuration, Blueprint events, or a C++/Blueprint handoff. Pair it with the primary plan, implement, investigate, or review skill; do not use it as a generic UE task router.
+description: Support an Unreal Engine task involving Blueprint assets, UMG bindings, editor configuration or the C++/Blueprint handoff. Not a router for ordinary C++ work.
 ---
 
 # UE Blueprint
 
-Always read the common reference set in `../../references/ue-core-rules.md`.
+Use `../../references/ue-core-rules.md` once with the primary task. Follow its editing boundary; this skill grants no additional permission.
 
-Read only when applicable:
+Check where the behavior actually lives: native defaults, inherited properties, Blueprint overrides, Designer bindings, table data or runtime state. A source search cannot establish the contents of a binary asset. Prefer an existing exposed setting when it satisfies the request. Do not invent a C++ substitute for an uninspected binding.
 
-- Network authority, replication, or RPC integration: `../../references/ue-client-server-boundary-rules.md`
-- UI entry parameters or event payloads: `../../references/ue-ui-param-contract-rules.md`
-- Complete read-only C++/Blueprint implementation steps: `../../references/ue-comment-log-rules.md` and `../../references/ue-self-review.md`
-- Direct project edits: switch to `ue-implement`; do not duplicate its edit workflow here
-
-## Rules
-
-- Follow the S0-S6 evidence checkpoints in `ue-core-rules.md`: a read-only handoff ends with its S2 specification; an authorized implementation continues through verification and review without separate stage approvals. Use one writer for each binary asset or shared editor session
-- Discover whether the current project owns the behavior in Blueprint, C++, or a deliberate combination before proposing changes
-- Keep security-sensitive or network-authoritative state on the verified authority side; do not assume that a specific C++ class owns it
-- Preserve Blueprint lifecycle, latent action, delegate, interface, component, and asset-loading patterns already verified in the project
-- When reviewing a C++/Blueprint handoff, apply `ue-code-style.md` without overriding Unreal reflection or generated-code requirements; keep naming and formatting findings separate from ownership and runtime findings
-- Reuse existing assets, event patterns, data sources, and exposed APIs only after confirming active callers or editor references
-- Treat DataTables, DataAssets, Blueprint defaults, C++ members, and subsystem state as separate possible authorities; identify the single source of truth before adding another exposed property
-- Freeze the latest requirement and hard scope, discard superseded requirements, and pass the requirement-and-capability fit gate in `ue-project-consistency.md` before adding Blueprint or C++ compensation
-- For non-trivial cross-system behavior, pass the mandatory evidence gate in `ue-project-consistency.md` before proposing C++ or Blueprint changes: data source, runtime lifecycle, trigger, read path, persistence, and cleanup must be independently verified
-- Verify Blueprint composition, child discovery, event binding, navigation, red-point or state presentation, object access, guards, and diagnostics as separate responsibilities; do not infer them from one similar widget
-- Do not infer state creation from a visible widget, aggregation behavior from a child widget, or persistence from a local Blueprint callback
-- Do not copy empty Blueprint events or C++ lifecycle overrides merely because a reference widget declares them
-- State required asset, binding, and editor configuration constraints without inventing extra Blueprint architecture
-- For a clear implementation or fix mandate, follow `ue-implement` within that scope; honor planning-only, review-only, and explicit no-edit limits
-- When a change specification is produced, run the final self-review as a blocking gate before responding
-
-## Output
-
-Provide:
-
-- Required C++ or Blueprint APIs and properties, if any
-- Asset, component, widget, event, and editor configuration constraints
-- Runtime ownership and lifecycle flow
-- Network authority and replication flow when applicable
-- Validation steps and boundaries that must not be crossed
+For a handoff, identify the affected API, asset and editor action, how initialization or teardown interacts with binding, and what must be checked in the editor. Distinguish saved asset evidence from proposed settings. Do not edit binary assets as text.

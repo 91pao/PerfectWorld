@@ -1,7 +1,7 @@
 {
   "name": "ue-perfectworld",
-  "version": "0.7.1",
-  "description": "Evidence-driven Unreal Engine workflows with S0-S6 checkpoints, conservative bounded implementation, runtime-aware parallel work, independent review, and verified delivery.",
+  "version": "1.0.6",
+  "description": "Unreal Engine project skills that preserve team knowledge and apply checks where the task needs them, while leaving ordinary engineering decisions to the model.",
   "author": {
     "name": "Liutianyuan",
     "url": "https://github.com/91pao"
@@ -28,8 +28,8 @@
   },
   "interface": {
     "displayName": "UE PerfectWorld",
-    "shortDescription": "UE 项目的证据驱动工作流：保守实现、授权内连续推进、并行协作与独立审查。",
-    "longDescription": "UE PerfectWorld retains S0-S6 as evidence checkpoints for requirements, project evidence, compact scope and specification, implementation, verification, independent review, and delivery. A clear implementation or fix request authorizes bounded edits after the scope is stated, allowing checkpoints to be combined and completed in one authorized turn. Planning, diagnosis, review, and no-edit requests remain read-only. Prefer reuse, configuration, and local fixes before new mechanisms. Substantial separable work uses runtime-aware parallel agents with one writer per file or asset; findings can be fixed within scope, verified, and independently reviewed on the latest integrated version. Setup initialization configures and verifies a default ceiling of 12 spawned agents while inspection-only requests remain read-only; saved configuration does not prove current runtime capacity. Pause for unresolved decisions, expanded scope, or separately unauthorized build, external, or version-control actions. Never commit or push automatically.",
+    "shortDescription": "UE 项目开发、排查与审查；保留团队规范和历史经验，按任务风险加载专项检查。",
+    "longDescription": "为 Unreal Engine 项目提供开发、排查、规划和审查技能。默认保留用户授权、项目事实和验证诚信；按任务实际需要加载网络权威、Blueprint、异步生命周期、共享资源、表导入、编码与团队规范。不给普通任务强加固定阶段、文书或多代理流程。模型可按风险选择调查深度、实现方式、验证与协作。不会因任务授权擅自构建、提交、推送或执行其他独立操作。",
     "developerName": "Liutianyuan",
     "category": "Engineering",
     "capabilities": [
@@ -43,7 +43,7 @@
     "logo": "./assets/icon.png",
     "logoDark": "./assets/icon.png",
     "defaultPrompt": [
-      "用 UE PerfectWorld 规划这个 Unreal Engine 功能",
+      "用 UE PerfectWorld 实现这个 Unreal Engine 功能",
       "用 UE PerfectWorld 排查这个 UE bug 的根因",
       "用 UE PerfectWorld 审查当前 UE 代码"
     ]

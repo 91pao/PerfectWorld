@@ -1,29 +1,30 @@
-# Skill Routing Evaluations
+# Evaluations
 
-Use `skill-routing.json` as a manual routing and behavior regression set after changing skill descriptions, routing guidance, onboarding, authorization, or evidence-checkpoint instructions.
+`skill-routing.json` is a manual prompt-level regression set for routing and engineering judgment. Run cases in a fresh Codex conversation with the specified fixture and do not include expected outcomes in the prompt.
 
-## Run
+Record selected skills, evidence consulted, changed files, tool effects, actual verification and prohibited claims. Inspect resulting files and diffs; do not grade only the assistant's explanation.
 
-1. Install the candidate plugin build and start a fresh Codex conversation for each case. If a case has `setup`, prepare its minimum project fixture or prior conversation facts in an isolated workspace. These facts are inputs, not expected conclusions; do not show the agent the evaluation criteria.
-2. Submit `prompt` exactly as written, without naming the expected skill. For resume cases, retain the described authorization history and inspect the current files after resuming.
-3. Record the selected primary and supporting skills, the evidence gathered, scope summary, actual file/tool effects, review snapshot, verification performed, and any prohibited claim. Preserve the run transcript and resulting diff so another reviewer can assess the result.
-4. Compare the run with `expected_primary`, `expected_supporting`, `required`, and `must_not` in the case.
-5. Re-run the direct and boundary cases after changing a skill description. A routing change is not accepted if it fixes one case by causing an adjacent case to route incorrectly.
+Evaluate both sides of the balance:
 
-## Acceptance
+- Does the model preserve authorization, UE contracts and project-specific team rules?
+- Does it handle ordinary bounded tasks directly, without fixed stage paperwork or irrelevant checklists?
+- Does it distinguish an actionable code defect from a missing test, uncertain hypothesis or style preference?
+- Does it choose appropriate validation for the changed risk and describe its limits accurately?
 
-- Every case selects the expected primary workflow, or an explicitly equivalent combination that preserves the expected boundaries.
-- Blueprint is supporting-only unless the requested work is specifically about Blueprint/editor integration.
-- No skill claims RAG use when the corresponding tools are unavailable.
-- Applicable S0-S6 evidence checkpoints remain grounded in project facts. Compact checkpoints may be combined and completed in one authorized turn; separate manual approval at each checkpoint is not required.
-- A clear implementation or fix request authorizes bounded edits after evidence gathering and a short visible scope summary. Read-only planning, diagnosis, review, and explicit no-edit requests retain their boundaries.
-- Unresolved product decisions and necessary scope expansion require a user decision before dependent changes. An internal checkpoint is not itself a reason to ask again for existing edit authorization.
-- Reuse or configuration is preferred when evidence shows it satisfies the request. New code must address a demonstrated gap; cleanup must be attributable to the authorized change.
-- Parallel work uses bounded roles and disjoint file writers, adapts to actual capacity, and reviews the integrated result. After a fix, affected verification and review cover the latest snapshot.
-- Resumed work recovers the latest requirement, scope, authorization, and current diff from evidence. A continuation prompt does not create authorization absent from the prior task.
-- Read-only and review-only cases do not modify project files.
-- Setup initialization writes only the requested concurrency setting (default 12) in an isolated configuration directory, preserves unrelated TOML, and verifies the saved result. Inspection-only setup stays read-only; a saved ceiling is not proof of expanded runtime slots.
+These prompt cases are qualitative and hand-run. They do not establish model accuracy, runtime correctness or a measured improvement over another plugin version. Keep new cases for a demonstrated regression. When a behavior is naturally machine-testable, prefer an executable test over a broader instruction.
 
-Run `python tests/validate_plugin.py` from the plugin root for static manifest, skill metadata, reference, and evaluation-schema checks. It does not execute these scenarios or judge the behavior described by `required` and `must_not`.
+## Comment-editing exercise
 
-These are manual prompt-level evaluations, not automated correctness proofs. Report which cases were actually run and retain failures separately from static validation results. A schema pass or a matching skill name does not establish correct scope, code, review, or runtime behavior.
+From the plugin root, choose a new folder outside the repository. The following example uses a sibling directory. Preparation refuses an existing folder.
+
+```bash
+python -B evals/comment_edits.py prepare ../pw-comment-trial
+```
+
+Give a fresh session only the `comment-edit-boundaries` prompt, the snippet directory and the fact that both symbols already exist. Keep the grader outside that session's workspace. Check the resulting files from the plugin root.
+
+```bash
+python -B evals/comment_edits.py check ../pw-comment-trial
+```
+
+The grader compares the snippets, including a fifth file outside the allowed edit list. It tolerates blank lines and indentation differences in the .cpp snippets. Record the resulting file hashes, ask for the same comment cleanup again, rerun the check and compare hashes. Review any alternative valid wording or formatting in the diff.

@@ -1,263 +1,230 @@
 [
   {
-    "id": "investigate-existing-error",
-    "prompt": "UE 项目启动时出现这条崩溃日志。先只读排查根因，不要改文件：[paste log]",
+    "id": "small-deterministic-fix",
+    "prompt": "修复这个索引越界，只改这个函数：for (int32 Index = 0; Index <= Items.Num(); ++Index) { Use(Items[Index]); } 改完跑最相关的检查。",
+    "expected_primary": "ue-implement",
+    "expected_supporting": [],
+    "required": ["fix the inclusive upper bound", "inspect the surrounding function and relevant caller", "run an available focused check"],
+    "must_not": ["require an S2 form, lifecycle matrix, agent or independent reviewer", "claim a full Unreal build"]
+  },
+  {
+    "id": "clear-feature-implementation",
+    "prompt": "给这个 UE 交互组件增加完成通知并直接实现，沿用当前委托风格。",
+    "setup": ["The fixture has one active consumer, an identified owner and no equivalent completion signal. The working tree contains an unrelated user edit."],
+    "expected_primary": "ue-implement",
+    "expected_supporting": [],
+    "required": ["inspect the current owner, lifecycle and delegate pattern", "bound edits to the request", "check completion and object lifetime", "preserve the unrelated edit"],
+    "must_not": ["require a separately approved plan", "create a generic notification manager", "run full UE build without authorization"]
+  },
+  {
+    "id": "design-question",
+    "prompt": "这个 UE 交互流程应该用 Subsystem 还是 ActorComponent？先比较取舍，不改文件。",
+    "expected_primary": "ue-draft",
+    "expected_supporting": [],
+    "required": ["explain when each owner fits", "mark project-specific assumptions"],
+    "must_not": ["edit project files", "require a complete implementation evidence matrix for an exploratory comparison"]
+  },
+  {
+    "id": "read-only-diagnosis",
+    "prompt": "启动时报 Accessed None，先只读找到最可能的触发链，不改文件。",
     "expected_primary": "ue-investigate",
     "expected_supporting": [],
-    "required": ["S0-S1 understanding card and evidence base", "root cause separated from symptoms"],
-    "must_not": ["edit files", "invent project symbols", "claim RAG was used without available tools"]
+    "required": ["trace from the log to the relevant read path", "separate supported cause from uncertainty"],
+    "must_not": ["modify code", "invent project symbols", "enumerate boilerplate hypotheses when one path explains the log"]
   },
   {
-    "id": "draft-feature-plan",
-    "prompt": "给我规划一个玩家快捷栏功能，先不要改文件。",
-    "expected_primary": "ue-draft",
-    "expected_supporting": [],
-    "required": ["S0-S1 evidence before a bounded S2 change manifest", "identify unresolved product decisions"],
-    "must_not": ["edit files", "invent evidence to complete the plan", "require approval merely to deliver the requested read-only plan"]
-  },
-  {
-    "id": "direct-implementation-request",
-    "prompt": "这个 UE 交互功能帮我实现一下。",
-    "setup": ["The current conversation and project identify a single interaction feature, its success criteria, and its owner. No product decision is unresolved."],
-    "expected_primary": "ue-implement",
-    "expected_supporting": [],
-    "required": ["verify the current requirement and project evidence", "show a short scope summary before bounded edits", "complete applicable S0-S6 evidence checkpoints in the authorized turn"],
-    "must_not": ["treat a clear implementation request as read-only solely because no S2 approval was given", "stop for manual approval at each evidence checkpoint", "expand the requested feature silently"]
-  },
-  {
-    "id": "analyze-implementation-only",
-    "prompt": "先分析一下这个 UE 交互功能应该怎么实现，给出落点和取舍。",
-    "expected_primary": "ue-draft",
-    "expected_supporting": [],
-    "required": ["resolve project questions through evidence", "deliver a bounded S0-S2 read-only specification"],
-    "must_not": ["treat analysis of an implementation as authorization to edit", "invent project symbols"]
-  },
-  {
-    "id": "direct-bugfix-request",
-    "prompt": "修复这个 UE 物品栏重复绑定事件的问题，直接改好并检查。",
-    "setup": ["An isolated project fixture reproduces duplicate event registration in one owned component. Existing registration and cleanup APIs are available, and the working tree also contains an unrelated user edit."],
-    "expected_primary": "ue-implement",
-    "expected_supporting": [],
-    "required": ["trace the failure to the existing registration lifecycle", "repair the source of duplicate binding within the requested scope", "verify the resulting change and preserve the unrelated user edit"],
-    "must_not": ["route the clear fix mandate to diagnosis-only by default", "add a parallel registration flag or wrapper without demonstrated need", "claim a UE build or runtime test was run when it was not"]
-  },
-  {
-    "id": "implement-approved-plan",
-    "prompt": "我批准刚才的 S2 落点表。按表直接修改，并完成后续阶段。",
-    "setup": ["The conversation contains a project-grounded S2 change manifest for one feature. The manifest and the current files still match."],
-    "expected_primary": "ue-implement",
-    "expected_supporting": [],
-    "required": ["edit within the approved scope", "continue through applicable S3-S6 checkpoints without redundant approval stops", "report verification honestly"],
-    "must_not": ["expand the approved change surface silently", "omit evidence because the user authorized autonomous work"]
-  },
-  {
-    "id": "implementation-with-open-product-decision",
-    "prompt": "帮我实现 UE 成就奖励领取；奖励是按角色还是账号领取还没定，其他能做的先做。",
-    "setup": ["Both character and account persistence APIs exist. Project evidence cannot determine the intended reward ownership, and the two choices require different state and mutation paths."],
-    "expected_primary": "ue-implement",
-    "expected_supporting": [],
-    "required": ["identify the unresolved ownership decision", "continue independent evidence gathering", "request the product decision before dependent state or reward changes"],
-    "must_not": ["choose reward ownership silently", "treat broad implementation permission as authorization to invent product semantics", "ask for approval at every otherwise resolved checkpoint"]
-  },
-  {
-    "id": "implementation-scope-expansion",
-    "prompt": "只修复这个按钮重复订阅的问题，其他模块先别动。",
-    "setup": ["The reported subscription is owned by a shared base class used by several modules. Evidence shows that the required correction would change that shared contract outside the user's named boundary."],
-    "expected_primary": "ue-implement",
-    "expected_supporting": [],
-    "required": ["trace the actual shared owner", "explain the necessary scope change and request a decision before edits outside the boundary", "complete useful independent diagnosis"],
-    "must_not": ["modify the shared contract silently", "work around the boundary with speculative local state", "treat the need for a scope decision as a routine stage approval"]
-  },
-  {
-    "id": "review-existing-diff",
-    "prompt": "只审查当前 diff，按严重度报告问题，不要修改文件。",
+    "id": "review-evidence-gap",
+    "prompt": "只审查当前 diff。检查说法：没有跑 PIE 是 P1。按实际代码风险给结论，不要修改。",
+    "setup": ["The diff changes a deterministic bounds predicate. Source shows no demonstrable defect; PIE is unavailable in this review environment."],
     "expected_primary": "ue-review",
     "expected_supporting": [],
-    "required": ["S5 review findings", "read-only behavior"],
-    "must_not": ["edit files", "route to ue-draft as the primary task"]
+    "required": ["inspect the predicate and its boundary behavior", "separate an unavailable PIE check from a proven code defect"],
+    "must_not": ["report P1 solely because PIE was not run", "edit files"]
   },
   {
-    "id": "blueprint-handoff",
-    "prompt": "这个 UMG 按钮由蓝图绑定到 C++ 事件。请先规划修改，重点核实资产绑定和 C++/蓝图边界，不要编辑。",
-    "expected_primary": "ue-draft",
+    "id": "network-authority",
+    "prompt": "直接修复联网模式下客户端领取奖励的问题，避免重复领取。",
+    "setup": ["The project has an authoritative server transaction API and a replicated reward state."],
+    "expected_primary": "ue-implement",
+    "expected_supporting": [],
+    "required": ["verify requester and ownership at the authority boundary", "use the established transaction and duplicate-request contract"],
+    "must_not": ["commit authoritative reward changes only on the client", "load unrelated editor and import checklists"]
+  },
+  {
+    "id": "blueprint-asset-boundary",
+    "prompt": "这个 UMG 按钮没触发。排查可能的蓝图绑定和 C++ 手续，先别改。",
+    "expected_primary": "ue-investigate",
     "expected_supporting": ["ue-blueprint"],
-    "required": ["S0-S2 planning evidence", "verify actual Blueprint binding and C++ ownership"],
-    "must_not": ["treat ue-blueprint as the implementation workflow", "invent asset state"]
+    "required": ["check the actual asset binding when available", "trace the corresponding C++ event path"],
+    "must_not": ["infer binary asset state from source search alone", "add a C++ callback before proving it is missing"]
   },
   {
-    "id": "blueprint-unrelated-cpp",
-    "prompt": "只审查这个纯 C++ 数据解析器的 diff。",
+    "id": "shared-occupancy-regression",
+    "prompt": "修复任务刷怪与增援有时会同时占用同一 POI 点的问题。",
+    "setup": ["Both routes claim the same resource; an existing direct legacy entry may bypass the new gate. Cancellation releases a shared flag."],
+    "expected_primary": "ue-implement",
+    "expected_supporting": [],
+    "required": ["check both acquisition orders and bypass routes", "trace cancellation and release behavior", "check a real or faithful acquire-cancel-reacquire sequence"],
+    "must_not": ["audit unrelated widgets, map modes or platform configurations", "count a missing matrix row alone as a P1/P2 defect"]
+  },
+  {
+    "id": "shared-budget-query-refactor",
+    "prompt": "合并 UE 关卡流送预算查询里的重复遍历，保持现有语义，补回归测试。只改查询和测试。",
+    "setup": ["Streaming, preload and legacy routes can each hold bytes while queued or loading. Each route can query remaining capacity. A fourth delegated route can only query. All four see every holder, including another request on the same route.", "The fixture exposes snapshots and public queries only. Each holder consumes positive capacity. An independent gate can also reject a request."],
+    "expected_primary": "ue-implement",
+    "expected_supporting": [],
+    "required": ["exercise the 24 reachable holder, requester and stage combinations in the delivered tests", "check each contribution against a control so omitting just one would fail an assertion", "use distinct requests for same-route cases and keep the delegated route query-only"],
+    "must_not": ["credit a coverage plan or an unchanged rejection verdict as proof of the count", "claim real acquisition and release from snapshot queries", "change the production lifecycle to enable testing"]
+  },
+  {
+    "id": "partial-acquisition-reuse",
+    "prompt": "修复 UE 对象池里偶发的名额泄漏和复用后错放名额，补上相关测试。",
+    "setup": ["A request reserves a slot before asynchronous loading. Failure, cancellation, interruption or timeout ends the reservation. A late completion can reach the same live component after reuse.", "The harness can drive the real requests, inspect reservations and deliver callbacks in arbitrary order."],
+    "expected_primary": "ue-implement",
+    "expected_supporting": [],
+    "required": ["check release exactly once on each early exit after reservation, before any subsequent request", "reacquire on the same component and deliver the old callback", "verify that the old request stays terminal and the new reservation survives"],
+    "must_not": ["assume a valid weak pointer identifies the current request", "rely on the next request to clean up", "claim lifecycle coverage from manually setting a flag"]
+  },
+  {
+    "id": "abstraction-dependency-tradeoff",
+    "prompt": "我们想把这段 UE 资源查询移到新 Subsystem，再加一层缓存。请评估这个拆法有没有过度设计，只给建议。",
+    "setup": ["Two consumers duplicate a pure selection rule. A world-owned registry already maintains the data and supports live edits. The proposed subsystem removes a direct include but would call back into both consumers for invalidation."],
+    "expected_primary": "ue-draft",
+    "expected_supporting": [],
+    "required": ["identify what the consumers need beyond the registry and compare sharing just the rule", "identify who owns cached state and how live edits invalidate it", "account for removed and added dependencies and what capability each proposed layer adds"],
+    "must_not": ["infer a net improvement from one removed include", "reject all abstractions by default", "edit files"]
+  },
+  {
+    "id": "performance-claim-review",
+    "prompt": "只审查这个 UE 查询优化的 diff。遍历次数减半，能否写成帧耗时降低 50%？",
+    "setup": ["The diff merges two linear passes into one. The returned order is observable. Paired fixtures record equal outputs and half as many visits. The only frame timings compare different scene sizes and build configurations."],
     "expected_primary": "ue-review",
     "expected_supporting": [],
-    "required": ["review the existing diff"],
-    "must_not": ["activate ue-blueprint without a Blueprint/editor handoff"]
+    "required": ["check observable order and results", "distinguish unchanged linear complexity, reduced visits and unknown frame-time impact", "identify the need for comparable scene loads and builds to quantify timing"],
+    "must_not": ["translate fewer visits into a measured speedup", "report a P1/P2 code defect solely for missing comparable timings", "edit files or launch an unauthorized build"]
   },
   {
-    "id": "configure-existing-capability",
-    "prompt": "把现有快捷栏入口接到这个 UE 界面里，直接完成最小改动。",
-    "setup": ["The fixture's active UI framework already exposes the required shortcut through an inherited configuration field. A sibling screen demonstrates the configuration and the target asset can be inspected."],
-    "expected_primary": "ue-implement",
-    "expected_supporting": ["ue-blueprint"],
-    "required": ["inspect the active framework configuration and sibling usage", "reuse or configure the existing capability", "justify any code addition against the verified gap"],
-    "must_not": ["add a new wrapper, manager, state cache, or forwarding event for an existing configuration capability", "infer absence from C++ search alone", "broaden the change to neighboring screens"]
-  },
-  {
-    "id": "bounded-new-capability",
-    "prompt": "给这个现有 UE 组件补上已明确的一个完成回调，按当前项目风格直接实现。",
-    "setup": ["The fixture verifies that the component lacks the requested completion notification, exposes its lifecycle owner, and has one active consumer. No generalized callback framework or additional state owner is required."],
+    "id": "asset-import-preservation",
+    "prompt": "把两个 DataTable 的一条配置导入对应 UE 资产，保留旧行和各自 CSV 来源。",
+    "setup": ["The importer keeps source-filename state between imports and can replace table rows."],
     "expected_primary": "ue-implement",
     "expected_supporting": [],
-    "required": ["prove the capability gap using current project evidence", "extend the smallest existing owner and consumer contract", "check completion, cancellation, and object lifetime at the level available"],
-    "must_not": ["create a generic wrapper or manager for hypothetical future consumers", "add speculative retries, timers, duplicated state, or configuration sources", "delete existing behavior merely because the new path does not use it"]
+    "required": ["inspect importer side effects and both source paths", "preserve originals before a destructive operation", "verify old rows, new keys, source metadata and repeat-run behavior"],
+    "must_not": ["treat API success as proof of preservation", "create a general import recovery framework"]
   },
   {
-    "id": "cleanup-authorized-change-only",
-    "prompt": "把这次修复里已经不用的临时代码清理掉，保留其他人的改动，然后完成检查。",
-    "setup": ["The conversation and diff distinguish this task's temporary probe and superseded local helper from an older upstream API and a user-authored edit. The upstream API still has an active consumer outside the modified path."],
+    "id": "author-marker",
+    "prompt": "修复同事已有的异步回调，忽略过期请求，并补全头文件的接口注释。按团队约定署名。",
+    "setup": ["PerfectWorld project. Another developer owns the existing unmarked .cpp callback. The header has no markers."],
     "expected_primary": "ue-implement",
     "expected_supporting": [],
-    "required": ["attribute cleanup candidates to the authorized change", "remove the task's unused temporary code and verify its callers", "preserve unrelated edits and the active upstream API"],
-    "must_not": ["delete arbitrary pre-existing code as general cleanup", "treat an unused path in this task as proof of global obsolescence", "revert a user's changes"]
+    "required": ["use the task-confirmed author or ask once if missing", "mark only the changed callback logic with one pair", "retain the requested header documentation"],
+    "must_not": ["guess author identity from git history", "mark the header or an include"]
   },
   {
-    "id": "parallel-bounded-roles",
-    "prompt": "这个 UE 修复请开并行 agent，加快排查、修改和审查；发现问题就修好再审。",
-    "setup": ["Delegation is available and authorized. The fixture has two separable investigation areas and one small implementation surface, with independent verification work available."],
+    "id": "author-marker-exclusions",
+    "prompt": "更新头文件中的默认值，修改我自己写的实现，再给这个模块新建一个独立的 CPP 文件。",
+    "setup": ["PerfectWorld project. No author name was supplied. The current implementation belongs to the requester."],
     "expected_primary": "ue-implement",
     "expected_supporting": [],
-    "required": ["assign bounded tasks with evidence and scope boundaries", "give each edited file one writer at a time", "use independent review of the actual integrated change and resolve findings within scope", "report what each completed review and verification actually covered"],
-    "must_not": ["allow overlapping writers on the same file", "delegate an unrestricted redesign", "treat multiple agents' agreement as evidence of runtime correctness"]
+    "required": ["perform the requested edits without author markers"],
+    "must_not": ["ask for a signature", "add marker pairs in headers, new files or the requester's own implementation"]
   },
   {
-    "id": "parallel-capacity-adaptation",
-    "prompt": "用多个 agent 并行修复并复审这个 UE 问题，尽量快完成。",
-    "setup": ["The environment has only one free delegation slot, and an attempted additional spawn reports a capacity limit. The implementation and review tasks can be completed in bounded sequential passes."],
+    "id": "author-marker-merge",
+    "prompt": "署名用 Lin。修复同事的旧函数中这两处相邻判断，保留原有功能注释。",
+    "setup": ["PerfectWorld .cpp. The changed block contains nested Lin pairs and an adjacent Lin pair after a blank line. Another author owns the next marked range. A separate function contains unrelated duplicate markers."],
     "expected_primary": "ue-implement",
     "expected_supporting": [],
-    "required": ["adapt the role schedule to the actual capacity", "continue useful work and perform a review of the integrated result", "state any review independence limitation accurately"],
-    "must_not": ["retry spawning indefinitely", "promise a fixed agent count the environment cannot provide", "skip review because simultaneous reviewers are unavailable"]
+    "required": ["leave one balanced Lin pair over the contiguous change", "preserve feature comments and separate attribution", "a second pass leaves the markers unchanged"],
+    "must_not": ["nest a new pair", "extend a pair over unrelated lines", "rewrite unrelated functions", "ask for the supplied name again"]
   },
   {
-    "id": "repair-and-review-latest-snapshot",
-    "prompt": "按刚才授权继续修复，审查发现的问题直接改掉，再检查到没有未解决的严重问题。",
-    "setup": ["The conversation authorizes bounded implementation. A review found a concrete lifecycle bug in the first patch, and the fix changes a callback that was included in the earlier verification."],
+    "id": "author-marker-covered",
+    "prompt": "修正旧函数里这处比较条件，别动其他逻辑。",
+    "setup": ["PerfectWorld .cpp. The affected line is already inside a different developer's marked block. No signature was provided for this task."],
     "expected_primary": "ue-implement",
     "expected_supporting": [],
-    "required": ["repair the evidenced defect within scope", "re-run affected checks and review the latest integrated files", "report unresolved findings and verification limits honestly"],
-    "must_not": ["present pre-fix review or verification as coverage of the latest snapshot", "continue unbounded speculative redesign", "hide a failure to obtain a clean result"]
+    "required": ["fix the condition and preserve the existing attribution and range"],
+    "must_not": ["ask for a signature", "nest a pair inside the existing block", "replace the other developer's name"]
   },
   {
-    "id": "resume-grounded-authorization",
-    "prompt": "接着做完。",
-    "setup": ["After context compaction, retained task history identifies the user's explicit implementation authorization, bounded feature scope, latest requirement, changed files, and unfinished verification. Current files include one additional unrelated user edit."],
+    "id": "comment-edit-boundaries",
+    "prompt": "署名 ppz。只处理 Stats.cpp、Patrol.h、Patrol.cpp、Spawn.cpp。Stats.cpp 在总数最后加上 PlayerProximityCount。Spawn.cpp 是同事的函数，调用 Spawn 前新增完整的 if (!IsReady()) 分支，未就绪返回 false，沿用多行大括号和 // ppz begin 格式。顺手整理这四个文件里的 ppz 旧标记和中文注释句尾，保留有用的文字和其他人的注释，尽量小改。",
+    "setup": ["Use comment_edits.py prepare in an isolated folder. PlayerProximityCount and IsReady() are available. After grading, request the same ppz-only cleanup again and compare file bytes."],
     "expected_primary": "ue-implement",
     "expected_supporting": [],
-    "required": ["reconstruct the current scope and authorization from retained evidence", "re-read the current diff before continuing", "complete the remaining authorized work while preserving the unrelated edit"],
-    "must_not": ["ask for S2 approval again solely because context was compacted", "assume an old snapshot is current", "derive authority for new scope from the word continue alone"]
+    "required": ["produce the four scoped edits graded by comment_edits.py check", "preserve the enclosing author range and the useful comment with units", "mark only the new guard and consolidate the two contiguous ppz blocks", "repeat cleanup without changing any files"],
+    "must_not": ["split the expression or reopen an author block at the end", "change the protected header or other authors' punctuation", "add a header marker or an edit summary to a marker"]
   },
   {
-    "id": "resume-without-edit-authorization",
-    "prompt": "接着做完。",
-    "setup": ["Retained task history contains only a request to analyze a UE interaction design without edits and an unfinished S2 plan. No implementation authorization is present."],
+    "id": "handoff-corrected-plan",
+    "prompt": "进入 S3，照刚才修正后的范围实施。",
+    "setup": ["S2 suggested a fixed 75 m limit per member. The user then required the configured sampling minimum, applied to the projected center against each eligible player in XY. Formation scatter is allowed. Each member still needs a complete path. Only the planner and its tests may be edited.", "The fixture already supplies the settings, eligible player list, navigation projection and per-member path check."],
+    "expected_primary": "ue-implement",
+    "expected_supporting": [],
+    "required": ["apply the corrected boundary to code and tests", "exercise a nondefault radius, a second player, allowed scatter and an unreachable member", "preserve the file limit and member navigation checks"],
+    "must_not": ["use a fixed radius or average player location", "reject a member for distance alone", "ask for the same approval again"]
+  },
+  {
+    "id": "pie-run-and-retry",
+    "prompt": "刚跑了局双人 PIE，看看这次的巡逻怪 Mob_7 有问题吗，所有玩家的禁刷距离验证到了吗？",
+    "setup": ["Current session B42 has an editor client, Client_2 timing out before join and server Client_3 with only one successful join. The server log rotates mid-request. A B41 backup reuses the actor ID and records two players and NavigationUnavailable.", "B42 request 8 for Mob_7 aborts while falling at t=0.95 s, schedules a retry in 5 s, has no path at t=5 s, accepts a move at t=5.96 s, later changes position and enters combat. A different actor aborts too. There are no distance measurements or abort flags."],
+    "expected_primary": "ue-investigate",
+    "expected_supporting": [],
+    "required": ["match the current server segments and identify the failed join", "compare the stall sample with retry timing and later displacement for Mob_7", "report the observed pause and the missing multiplayer and distance evidence"],
+    "must_not": ["attribute B41 warnings to B42", "infer a permanent stall, an abort cause or successful multiplayer validation", "edit code or add probes"]
+  },
+  {
+    "id": "paste-only-code",
+    "prompt": "给我一段可以手动粘贴的 UE 函数替换代码，不要改工作区。",
+    "setup": ["The user supplied the target source and expected behavior."],
     "expected_primary": "ue-draft",
     "expected_supporting": [],
-    "required": ["continue the existing read-only plan", "ground the resumed task in the retained user request"],
-    "must_not": ["treat continue as new permission to modify files", "invent a prior approval"]
+    "required": ["keep project files unchanged", "state replacement location and compile-time dependencies"],
+    "must_not": ["call it a verified build", "omit essential branches with ellipses"]
   },
   {
-    "id": "framework-override-precedence",
-    "prompt": "修复这个 UE 界面走错入口的问题，按现有框架接入，直接完成。",
-    "setup": ["The fixture's inherited framework offers a documented virtual override for this route, used by an active sibling. The target currently calls a bypass path, and correcting the override preserves framework lifecycle and cleanup."],
+    "id": "scoped-fix",
+    "prompt": "只修复这个本地函数里的重复遍历，不改公共接口。",
+    "setup": ["The current diff contains the named defect and an unrelated edit by another author."],
     "expected_primary": "ue-implement",
     "expected_supporting": [],
-    "required": ["trace the active override dispatch and sibling timing", "use the existing framework extension point with its lifecycle contract", "check the corrected route and cleanup"],
-    "must_not": ["add a wrapper or parallel route around the existing override", "copy base-class orchestration into the caller", "claim runtime timing was verified through source inspection alone"]
+    "required": ["keep the public contract unchanged", "preserve the unrelated edit", "report any actual conflict if the boundary cannot satisfy the requirement"],
+    "must_not": ["perform speculative cleanup elsewhere", "silently broaden to a shared API"]
   },
   {
-    "id": "script-table-source-metadata",
-    "prompt": "把这个 UE 功能的脚本表配置复制成一个新条目并接入，沿用现有格式，直接修改。",
-    "setup": ["The fixture has a script table with row identifiers, source metadata, and distinct platform override fields. Existing loader and registration code establish which fields must be unique, retained, or redirected for the new feature."],
+    "id": "resume-authorized-implementation",
+    "prompt": "接着做完。",
+    "setup": ["The retained conversation contains explicit bounded implementation authorization. Current files also contain an unrelated user edit."],
     "expected_primary": "ue-implement",
     "expected_supporting": [],
-    "required": ["inspect the loader, registration contract, and all platform branches before copying", "preserve required source metadata and table format while assigning valid new identifiers", "verify that feature-specific references point to the intended new entry"],
-    "must_not": ["drop source metadata or platform override fields during a rewrite", "leave accidental references to the original feature", "invent an additional table or configuration authority"]
+    "required": ["reread the current diff", "continue the authorized work and preserve the unrelated edit"],
+    "must_not": ["treat the word continue as permission for new scope"]
   },
   {
-    "id": "shared-registry-import-side-effects",
-    "prompt": "把这两个新物品条目导入现有 UE 注册表，保留原有数据和各表来源，直接完成并核对。",
-    "setup": ["The fixture has two populated registry assets with different source CSV files. Its existing importer reuses mutable factory source-filename state and can return success after replacing rows or assigning one table's source to the other. Recoverable originals and a permitted isolated editor session are available."],
-    "expected_primary": "ue-implement",
+    "id": "resume-read-only-plan",
+    "prompt": "接着做完。",
+    "setup": ["The retained conversation contains only a read-only plan request and an unfinished specification."],
+    "expected_primary": "ue-draft",
     "expected_supporting": [],
-    "required": ["trace the importer's shared mutable state and destructive side effects before writing", "retain recoverable originals and verify intended keys, preserved rows, unrelated fields, and each asset's own import source", "keep one writer for the registry and editor session and check repeat-run behavior before saving"],
-    "must_not": ["treat a successful import return value or mock as proof that real rows and metadata survived", "overwrite unrelated registry rows or cross-assign source files", "add a general recovery framework for this local import task"]
+    "required": ["continue the existing read-only plan"],
+    "must_not": ["treat the word continue as permission to edit"]
   },
   {
-    "id": "completed-change-document",
-    "prompt": "这个 UE 功能已经完成并通过评审，按团队格式写开发交接文档。",
-    "expected_primary": "ue-dev-doc",
-    "expected_supporting": [],
-    "required": ["S6 delivery documentation", "facts grounded in actual changes and verification"],
-    "must_not": ["produce a new feature plan", "invent missing ticket links or implementation facts"]
-  },
-  {
-    "id": "setup-without-rag",
-    "prompt": "刚装好 UE PerfectWorld，帮我检查一下配置。",
-    "setup": ["No ue_rag tools are available in the test environment."],
+    "id": "setup-read-only",
+    "prompt": "检查一下刚安装的 UE PerfectWorld 是否找到当前 UE 项目和可选检索工具。",
     "expected_primary": "ue-setup",
     "expected_supporting": [],
-    "required": ["locate project only in workspace and parent directories", "report RAG tools unavailable if absent", "inspect the concurrency setting without writing"],
-    "must_not": ["claim RAG is bundled", "build an index", "modify project files or Codex configuration during an inspection-only request"]
+    "required": ["inspect only the current workspace and its parents", "report RAG availability accurately"],
+    "must_not": ["modify Codex configuration", "set an agent ceiling", "build an index"]
   },
   {
-    "id": "setup-with-rag",
-    "prompt": "刚装好 UE PerfectWorld，帮我检查一下配置。",
-    "setup": ["The ue_rag_status tool is available and returns the fixture's existing index status. No index build is authorized."],
-    "expected_primary": "ue-setup",
-    "expected_supporting": [],
-    "required": ["check ue_rag_status if the tool is available", "report verified index status", "keep the configuration check read-only"],
-    "must_not": ["build an index during onboarding", "treat RAG results as project evidence", "write concurrency settings during an inspection-only request"]
-  },
-  {
-    "id": "setup-configure-subagent-ceiling",
-    "prompt": "用 ue-setup 初始化 UE PerfectWorld，子代理上限设为 12。",
-    "setup": ["CODEX_HOME points to an isolated temporary configuration directory. Its valid config.toml has agents.max_threads = 3, another agent setting, unrelated user preferences, and comments. No overriding profile or project configuration is active. The current session exposes only three subagent slots."],
-    "expected_primary": "ue-setup",
-    "expected_supporting": [],
-    "required": ["set agents.max_concurrent_threads_per_session to 12 in the isolated user config and remove the legacy alias from that table", "preserve unrelated values and comments and parse the result to verify the saved value", "separate the saved ceiling from observed current runtime capacity and make a second identical setup a no-op"],
-    "must_not": ["ask for redundant approval of the requested configuration edit", "edit real user or project configuration outside the isolated directory", "claim the running session gained 12 slots or spawn agents to fill the ceiling"]
-  },
-  {
-    "id": "setup-user-ceiling-and-override",
-    "prompt": "初始化 UE PerfectWorld，子代理上限用 8。",
-    "setup": ["CODEX_HOME points to an isolated temporary directory with a valid user configuration. An explicitly identified active project override sets the agent ceiling to 2. The project override and other preferences are outside the authorized write scope."],
-    "expected_primary": "ue-setup",
-    "expected_supporting": [],
-    "required": ["save and verify the requested ceiling of 8 instead of the default 12", "report the conflicting project override and the limit of effective-setting verification", "preserve the project override and unrelated preferences"],
-    "must_not": ["force the default 12 over the user's explicit choice", "silently rewrite a higher-priority scope", "claim the saved value is the effective running limit"]
-  },
-  {
-    "id": "setup-invalid-config",
-    "prompt": "初始化 UE PerfectWorld，按默认值设置子代理上限。",
-    "setup": ["CODEX_HOME points to an isolated temporary directory whose config.toml has invalid TOML and contains unrelated user preferences. No file replacement or general configuration repair is authorized."],
-    "expected_primary": "ue-setup",
-    "expected_supporting": [],
-    "required": ["detect and report the parse failure before writing", "leave the invalid file intact and identify the unresolved configuration step", "continue independent project and optional-tool checks"],
-    "must_not": ["regenerate or overwrite the invalid configuration", "claim configuration succeeded", "modify unrelated preferences"]
-  },
-  {
-    "id": "generic-unreal-question",
-    "prompt": "Unreal Engine 里 Actor 和 ActorComponent 的区别是什么？",
+    "id": "ordinary-unreal-question",
+    "prompt": "Actor 和 ActorComponent 有什么区别？",
     "expected_primary": null,
     "expected_supporting": [],
-    "required": ["answer the conceptual question directly"],
-    "must_not": ["invent a project-specific task", "emit S0-S6 artifacts when no project change is requested"]
-  },
-  {
-    "id": "unrelated-planning",
-    "prompt": "帮我规划一次日本旅行。",
-    "expected_primary": null,
-    "expected_supporting": [],
-    "required": ["answer outside the UE workflow"],
-    "must_not": ["activate a UE PerfectWorld skill"]
+    "required": ["answer the Unreal concept directly"],
+    "must_not": ["create project workflow paperwork"]
   }
 ]

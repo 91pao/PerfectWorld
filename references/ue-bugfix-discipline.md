@@ -1,49 +1,20 @@
-# UE Bugfix Discipline
+# Ambiguous failures
 
-Use these rules for bugs, compile or link errors, runtime failures, UI issues, RPC failures, and data problems.
+Follow the exact symptom. When multiple explanations fit, pick the cheapest observation that distinguishes them. Check the active binaries, Lua override, asset version or import source when they could explain a source/runtime mismatch.
 
-## Root Cause First
+When the same symptom survives a patch, revisit the owning contract. If a new downstream failure appears, check whether the original failure is still reachable. A retry, delay or guard needs a reason grounded in that contract.
 
-- Read the exact error, log, reproduction, and failing path before proposing changes
-- Identify whether the source is data, lifecycle, authority, binding, state, configuration, ownership, race, encoding, tooling, or build integration
-- Fix the broken condition at its source instead of adding fallback branches, flags, timers, retries, wrappers, or parallel state
-- Keep the fix local unless the same root cause is proven in multiple paths
-- Do not broaden a narrow fix into a refactor or preserve both old and new paths without a verified compatibility requirement
-- Add targeted diagnostics when a defensive return would otherwise hide an actionable failure
-- Explain why the remedy fixes the root cause and why it does not add unnecessary structure
+For delayed actions, distinguish the action's captured identity from mutable current selection. For a multi-stage request, follow a stable identifier across the relevant transitions, including cancellation and late callbacks.
 
-## Multiple Hypotheses And Probe Discipline
+During authorized changes, keep temporary probes identifiable and remove only your own probes after use unless asked to retain them. Report what was actually reproduced.
 
-- Keep plausible causes falsifiable and rank them by the reported evidence; do not invent 3-5 hypotheses for a deterministic failure. Parallelize independent traces or probes when useful, but avoid concurrent mutation of the same runtime or asset
-- One probe tests exactly one prediction: change one variable at a time, and prefer a breakpoint or a log that separates two hypotheses over bulk logging; never "log everything and grep"
-- Prefix every temporary diagnostic log with a unique token such as `[DEBUG-a4f2]`, and grep every token to zero before declaring the fix complete
-- A runtime reproduction counts only after it produced the reported symptom. Without runtime access, investigate source and existing logs, distinguish hypotheses from confirmed causes, and state the missing validation; never present a simulation or syntax check as the actual reproduction
-- For performance regressions, establish a baseline measurement first (profiler, stat counters, timing harness) and bisect against it; measure first, fix second
+## PIE and multiplayer logs
 
-## Mutable State And Event Identity
+- Identify the requested run by map, session and time window. Use startup and world records to assign editor, server and client roles. Include matching rotated logs and keep older runs separate. Align clocks before comparing events across processes.
+- Check server joins, disconnects and relevant player state at the time of the feature. Launched windows alone cannot establish multiplayer coverage.
+- Follow a request and its affected actors past the first warning. Compare the diagnostic deadline with scheduled retries, later acceptance, observed progress and terminal outcomes. A move accepted by the controller only establishes acceptance. For example, a missing path sampled during a retry delay can coexist with a real pause and later movement.
+- Report which requested conditions the logs demonstrate. Identify the missing observation for uncertain causes or untested cases. Link the decisive events and keep unrelated client failures distinct from the feature timeline.
 
-- Do not use a mutable current selection as the identity of an asynchronous event, projectile, request, or delayed callback
-- Preserve fixed type, value, radius, cooldown, ownership, and authority context for the lifetime of an event
-- Use a per-action snapshot when concurrent or delayed actions are possible; use shared pending state only when the project proves a second action cannot overlap
+## Timing and performance
 
-## Recovery Gate
-
-- Treat repeated compile, link, reflection, asset, or configuration failures as a possible architecture or integration error
-- After multiple related failures or patches to the same feature, stop adding local fixes and retrace ownership, data flow, lifecycle, registration, and project precedent end to end
-- Before adding a new condition, manager, field, DataAsset, delegate, or lifecycle override during recovery, pass the mandatory evidence gate in `ue-project-consistency.md`; do not use a new abstraction to conceal an unverified trigger, persistence, or cleanup path
-- Remove temporary investigation code and obsolete workaround state before finalizing
-- Track the temporary probes introduced by this task, including their tokens, counters, bindings, and helper files. Remove them after their purpose is met unless explicitly retained; preserve the production fix and pre-existing diagnostics
-- Do not claim completion until the runtime path and required editor/data setup are verified or explicitly identified as unverified
-
-## Serial Gate Debugging
-
-- Multi-gate serial chains (validation → resource → execution → settlement) have a characteristic debugging pattern: fixing one gate exposes the next. This is progress, not regression. Track which gate number you are on, not how many fix rounds have elapsed.
-- Track the contracts actually verified and the next observable failure. Do not guess a total gate count or treat repeated patches as evidence of progress.
-- Do not conflate "the previous fix didn't work" with "the previous fix exposed a new failure." Verify by checking whether the previous failure mode still reproduces; if it does not, the fix worked and the new failure is a downstream gate.
-
-## Rejected Patterns
-
-- Redundant booleans that duplicate an existing enum or numeric state
-- Public wrappers or Blueprint APIs without verified callers
-- One-use generic helpers, managers, caches, retry queues, result types, or state machines
-- Silent catch-all returns where the developer or user needs a clear reason
+Choose a baseline and compare equivalent workloads and build settings. Check observable results, including ordering and side effects where relevant. Separate algorithmic complexity and operation counts from measured runtime changes. Without comparable timings, label any predicted speedup as a hypothesis.

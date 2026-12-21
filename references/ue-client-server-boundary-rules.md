@@ -1,6 +1,6 @@
 # UE Client Server Boundary Rules
 
-Use these rules only after determining whether the current project and feature are networked.
+Use when the changed behavior crosses a network boundary. Prefer the current project's verified authority path; do not expand unrelated standalone or editor work.
 
 - Do not introduce RPC or replication into standalone, editor-only, or local-only flows without a real networking requirement
 - In networked gameplay, client checks may improve responsiveness but must not replace server validation for authoritative state

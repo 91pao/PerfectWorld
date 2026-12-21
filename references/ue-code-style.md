@@ -19,6 +19,13 @@ Block only when the change creates a real correctness, maintainability, or revie
 - A new C++/Blueprint API conflicts with Unreal reflection, generated-code, replication, or module boundaries.
 - A public shared API hides ownership, completion, failure, cancellation, or cleanup behavior behind an undocumented contract.
 
+## State and comments
+
+- Prefer a representation that makes invalid combinations impossible when the meaning stays clear. For example, an optional selection can express both the selected item and its absence without a second flag. Keep independent facts distinct. A named local for a derived value can clarify intent.
+- Keep a shared business rule with the code that owns it. For example, dragging a slider and typing a value can use the same range limit while keeping their own input handling. Share the decision only when the semantics match. Similar code alone does not justify a new abstraction.
+- When caching a derived value is worthwhile, check how it stays consistent as the source changes or resets.
+- Describe the lasting behavior of the feature at the point where a caller or maintainer needs it. Use `ue-comment-log-rules.md` for comment scope and when author markers apply. Keep change history in the delivery notes.
+
 ## Default Recommendations
 
 - Use descriptive names and avoid non-standard abbreviations. Match the project's established casing for variables, members, globals, classes, and functions.

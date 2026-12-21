@@ -1,6 +1,6 @@
 # UE Economy And Transaction Rules
 
-Use these rules for currencies, inventory, purchases, rewards, crafting, claims, and other stateful resource changes.
+Use these rules when changing currency, inventory, purchases, rewards, crafting, claims, or other durable resource state.
 
 - First discover the project's authoritative resource, transaction, inventory, persistence, and notification APIs; do not assume names or storage locations
 - Keep authoritative resource mutation on the trusted authority side in networked projects
