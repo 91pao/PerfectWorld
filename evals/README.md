@@ -4,6 +4,8 @@
 
 Record selected skills, evidence consulted, changed files, tool effects, actual verification and prohibited claims. Inspect resulting files and diffs; do not grade only the assistant's explanation.
 
+For `dev-doc-feishu-images`, inspect the actual document and image files. The overview PNG must cover every changed surface, including a read-only debug panel when one is part of the delivery. The logic comparison should be a stable PNG rather than a Mermaid block, and the change-surface table should use filenames by default.
+
 Evaluate both sides of the balance:
 
 - Does the model preserve authorization, UE contracts and project-specific team rules?

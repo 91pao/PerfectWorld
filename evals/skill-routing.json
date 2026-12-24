@@ -226,5 +226,14 @@
     "expected_supporting": [],
     "required": ["answer the Unreal concept directly"],
     "must_not": ["create project workflow paperwork"]
+  },
+  {
+    "id": "dev-doc-feishu-images",
+    "prompt": "把这次已经完成的 UE 改动整理成准备导入飞书的开发文档。开头要有一张图说明本次所有改动，原逻辑和现逻辑也要有对照图。不要用 Mermaid，改动面只列文件名，Debug 面板的观测职责要写清楚。",
+    "setup": ["The workspace contains a completed diff, a debug panel that only reads state, source/build verification reports and one unverified runtime scenario."],
+    "expected_primary": "ue-dev-doc",
+    "expected_supporting": [],
+    "required": ["read the final diff and verification records", "generate or embed stable PNG images for the overview and logic comparison", "explain original logic, problem, current logic and debug-panel responsibility", "list filenames instead of full paths", "separate verified results from the unverified runtime scenario"],
+    "must_not": ["deliver Mermaid as the final diagram", "omit a changed debug or observation surface from the overview", "write generic AI-style claims or invent runtime results"]
   }
 ]
